@@ -29,10 +29,7 @@ export default function Checkout() {
     0
   );
 
-  function handleSubmit(event) {
-    event.preventDefault();
-
-    const fd = new FormData(event.target);
+  function checkoutAction(fd) {
     const customerData = Object.fromEntries(fd.entries());
 
     sendRequest(
@@ -82,7 +79,7 @@ export default function Checkout() {
 
   return (
     <Modal open={progress === "checkout"} onClose={hideCheckout}>
-      <form onSubmit={handleSubmit}>
+      <form action={checkoutAction}>
         <h2>Checkout</h2>
         <p>Total Amount: {currencyFormatter.format(cartTotal)}</p>
         <Input label="Full Name" type="text" id="name" required />
