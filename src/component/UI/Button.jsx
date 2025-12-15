@@ -1,4 +1,9 @@
-export default function Button({ children, textOnly, className, ...props }) {
+export default function Button({
+  children,
+  textOnly = false,
+  className,
+  ...props
+}) {
   let cssClass = textOnly ? "text-button" : "button";
   cssClass += " " + className;
 

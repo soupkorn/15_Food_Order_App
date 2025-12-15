@@ -8,7 +8,7 @@ import CartItem from "./CartItem";
 
 export default function Cart() {
   const { items, addItem, removeItem } = useContext(CartContext);
-  const { progress, hideCart } = useContext(UserProgressContext);
+  const { progress, hideCart, showCheckout } = useContext(UserProgressContext);
 
   const cartTotal = items.reduce(
     (total, item) => total + item.quantity * item.price,
@@ -16,7 +16,11 @@ export default function Cart() {
   );
 
   return (
-    <Modal className="cart" open={progress === "cart"} onClose={hideCart}>
+    <Modal
+      className="cart"
+      open={progress === "cart"}
+      onClose={progress === "cart" ? hideCart : null}
+    >
       <h2> Your Cart</h2>
       <ul>
         {items.map((item) => (
@@ -33,7 +37,9 @@ export default function Cart() {
         <Button textOnly onClick={hideCart}>
           Close
         </Button>
-        <Button>Go to Checkout</Button>
+        {items.length > 0 && (
+          <Button onClick={showCheckout}>Go to Checkout</Button>
+        )}
       </p>
     </Modal>
   );
