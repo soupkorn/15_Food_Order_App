@@ -1,5 +1,6 @@
 import MealItem from "./MealItem";
 import useHttp from "../hooks/useHttp";
+import Error from "./Error";
 
 const requestConfig = {};
 
@@ -10,10 +11,13 @@ export default function Meals() {
     error,
   } = useHttp("http://localhost:3000/meals", requestConfig, []);
 
-  console.log(loadedMeals);
-
   if (isLoading) {
     <p>Fetching meals...</p>;
+  }
+
+  console.log(error);
+  if (error) {
+    return <Error title="Failed to fetch meals" message={error} />;
   }
 
   return (
